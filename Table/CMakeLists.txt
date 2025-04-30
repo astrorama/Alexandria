@@ -1,3 +1,4 @@
+CMAKE_MINIMUM_REQUIRED(VERSION 3.25)
 elements_subdir(Table)
 
 elements_depends_on_subdirs(ElementsKernel)
