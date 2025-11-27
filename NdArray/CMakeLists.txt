@@ -9,7 +9,8 @@ find_package(Boost REQUIRED COMPONENTS iostreams)
 
 #===== Libraries ===============================================================
 list(APPEND NDARRAY_SOURCES src/Operations.cpp)
-if (Boost_VERSION GREATER "105800")
+
+if (Boost_VERSION GREATER "105800" OR Boost_VERSION VERSION_GREATER "1.58.0")
     list(APPEND NDARRAY_SOURCES src/NpyCommon.cpp)
 endif ()
 
