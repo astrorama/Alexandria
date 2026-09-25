@@ -116,13 +116,13 @@ BOOST_FIXTURE_TEST_CASE(hubble_parameter, CosmologicalDistances_Fixture) {
   }
 
   CosmologicalParameters parameters_2{0., 0., H_0};
-  for (size_t i = 0; i < zs.size(); ++i) {
-    BOOST_CHECK(Elements::isEqual(1. + zs[i], distances.hubbleParameter(zs[i], parameters_2)));
+  for (double z : zs) {
+    BOOST_CHECK(Elements::isEqual(1. + z, distances.hubbleParameter(z, parameters_2)));
   }
 
   CosmologicalParameters parameters_3{0., 1., H_0};
-  for (size_t i = 0; i < zs.size(); ++i) {
-    BOOST_CHECK(Elements::isEqual(1., distances.hubbleParameter(zs[i], parameters_3)));
+  for (double z : zs) {
+    BOOST_CHECK(Elements::isEqual(1., distances.hubbleParameter(z, parameters_3)));
   }
 
   CosmologicalParameters parameters_4{omega_m, omega_lambda, H_0};

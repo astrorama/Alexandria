@@ -145,8 +145,8 @@ BOOST_AUTO_TEST_CASE(VectorMove_test) {
 //-----------------------------------------------------------------------------
 
 BOOST_AUTO_TEST_CASE(Ostream_test) {
-  std::vector<int> original{1, 1, 2, 3, 5, 8};
-  NdArray<int>     m(std::vector<size_t>{2, 3}, std::move(original));
+  std::vector<int>   original{1, 1, 2, 3, 5, 8};
+  const NdArray<int>     m(std::vector<size_t>{2, 3}, std::move(original));
 
   std::stringstream stream;
   stream << m;

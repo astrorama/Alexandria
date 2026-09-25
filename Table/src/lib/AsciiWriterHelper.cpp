@@ -41,7 +41,7 @@ using NdArray::NdArray;
 extern const std::vector<std::pair<std::string, std::type_index>> KeywordTypeMap;
 
 std::string typeToKeyword(std::type_index type) {
-  auto i = std::find_if(KeywordTypeMap.begin(), KeywordTypeMap.end(),
+  const auto i = std::find_if(KeywordTypeMap.begin(), KeywordTypeMap.end(),
                         [type](const std::pair<std::string, std::type_index>& p) { return p.second == type; });
   if (i != KeywordTypeMap.end()) {
     return i->first;
@@ -52,7 +52,7 @@ std::string typeToKeyword(std::type_index type) {
 std::vector<size_t> calculateColumnLengths(const Table& table) {
   std::vector<size_t> sizes{};
   // We initialize the values to the required size for the column name
-  auto column_info = table.getColumnInfo();
+  const auto column_info = table.getColumnInfo();
   for (size_t i = 0; i < column_info->size(); ++i) {
     sizes.push_back(quoted(column_info->getDescription(i).name).size());
   }

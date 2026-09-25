@@ -130,7 +130,7 @@ BOOST_FIXTURE_TEST_CASE(countColumns, AsciiReaderHelper_Fixture) {
   std::stringstream stream{two_columns};
 
   // When
-  size_t size = Euclid::Table::countColumns(stream, "#");
+  const size_t size = Euclid::Table::countColumns(stream, "#");
 
   // Then
   BOOST_CHECK_EQUAL(size, 2u);
@@ -164,7 +164,7 @@ BOOST_FIXTURE_TEST_CASE(autoDetectColumnDescriptions, AsciiReaderHelper_Fixture)
   std::stringstream stream{column_descriptions};
 
   // When
-  auto result = Euclid::Table::autoDetectColumnDescriptions(stream, "#");
+  const auto result = Euclid::Table::autoDetectColumnDescriptions(stream, "#");
 
   // Then
   BOOST_CHECK_EQUAL(result.size(), 4);
@@ -237,7 +237,7 @@ BOOST_FIXTURE_TEST_CASE(autoDetectColumnNamesNoNames, AsciiReaderHelper_Fixture)
   std::stringstream stream{no_names};
 
   // When
-  auto names = Euclid::Table::autoDetectColumnNames(stream, "#", 5);
+  const auto names = Euclid::Table::autoDetectColumnNames(stream, "#", 5);
 
   // Then
   BOOST_CHECK_EQUAL(names.size(), 5u);
@@ -258,7 +258,7 @@ BOOST_FIXTURE_TEST_CASE(autoDetectColumnNamesSuccess, AsciiReaderHelper_Fixture)
   std::stringstream stream{five_names};
 
   // When
-  auto names = Euclid::Table::autoDetectColumnNames(stream, "#", 5);
+  const auto names = Euclid::Table::autoDetectColumnNames(stream, "#", 5);
 
   // Then
   BOOST_CHECK_EQUAL(names.size(), 5u);
@@ -288,7 +288,7 @@ BOOST_AUTO_TEST_CASE(autoDetectColumnNamesSuccess_fromDescription) {
                            "1 2 3 4 5"};
 
   // When
-  auto names = Euclid::Table::autoDetectColumnNames(stream, "#", 5);
+  const auto names = Euclid::Table::autoDetectColumnNames(stream, "#", 5);
 
   // Then
   BOOST_CHECK_EQUAL(names.size(), 5u);
@@ -316,7 +316,7 @@ BOOST_AUTO_TEST_CASE(autoDetectColumnNames_descriptionsUnordered) {
                            "1 2 3 4 5"};
 
   // When
-  auto names = Euclid::Table::autoDetectColumnNames(stream, "#", 5);
+  const auto names = Euclid::Table::autoDetectColumnNames(stream, "#", 5);
 
   // Then
   BOOST_CHECK_EQUAL(names.size(), 5u);
@@ -343,7 +343,7 @@ BOOST_AUTO_TEST_CASE(autoDetectColumnNames_descriptionsMissing) {
                            "1 2 3 4 5"};
 
   // When
-  auto names = Euclid::Table::autoDetectColumnNames(stream, "#", 5);
+  const auto names = Euclid::Table::autoDetectColumnNames(stream, "#", 5);
 
   // Then
   BOOST_CHECK_EQUAL(names.size(), 5u);
@@ -366,7 +366,7 @@ BOOST_AUTO_TEST_CASE(autoDetectColumnNames_lessDescriptions) {
                            "1 2 3 4 5"};
 
   // When
-  auto names = Euclid::Table::autoDetectColumnNames(stream, "#", 5);
+  const auto names = Euclid::Table::autoDetectColumnNames(stream, "#", 5);
 
   // Then
   BOOST_CHECK_EQUAL(names.size(), 5u);

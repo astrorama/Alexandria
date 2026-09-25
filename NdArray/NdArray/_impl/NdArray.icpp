@@ -373,16 +373,29 @@ auto NdArray<T>::concatenate(const self_type& other) -> self_type& {
       throw std::length_error("The size of all axis except for the first one must match");
   }
 
+  if (m_details_ptr->m_shape.empty() || other.m_details_ptr->m_shape.empty()) {
+    throw std::length_error("Can not concatenate scalar arrays");
+  }
+
   // New shape
   auto old_size  = size();
   auto new_shape = m_details_ptr->m_shape;
-  new_shape[0] += other.m_details_ptr->m_shape[0];
+#if defined(__GNUC__) && !defined(__clang__)
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wnull-dereference"
+#endif
+  new_shape.at(0) += other.m_details_ptr->m_shape.at(0);
+#if defined(__GNUC__) && !defined(__clang__)
+#pragma GCC diagnostic pop
+#endif
 
   // Resize container
   m_details_ptr->m_container->resize(new_shape);
 
   // Copy to the end
-  std::copy(std::begin(other), std::end(other), &m_details_ptr->m_container->get(0) + old_size);
+  if (other.m_details_ptr->m_size != 0) {
+    std::copy(std::begin(other), std::end(other), &m_details_ptr->m_container->get(0) + old_size);
+  }
   // Done!
   m_details_ptr->m_shape = new_shape;
   m_details_ptr->m_size += other.m_details_ptr->m_size;
