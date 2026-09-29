@@ -32,7 +32,7 @@ elements_add_unit_test(NdArray_test tests/src/NdArray_test.cpp
 elements_add_unit_test(NdArrayOps_test tests/src/NdArrayOps_test.cpp
         LINK_LIBRARIES NdArray TYPE Boost)
 
-if (Boost_VERSION GREATER "105800" OR Boost_VERSION VERSION_GREATER "1.58.0)
+if (Boost_VERSION GREATER "105800" OR Boost_VERSION VERSION_GREATER "1.58.0")
     elements_add_unit_test(Npy_test tests/src/Npy_test.cpp
             LINK_LIBRARIES NdArray TYPE Boost)
 
