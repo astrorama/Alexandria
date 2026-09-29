@@ -12,5 +12,10 @@
 /InstallArea
 /PAQA
 /build.*
+/build-*
 /sonar-project.properties
 /.justfile
+/build
+/.cache
+/.theia/
+/.codechecker/

@@ -86,7 +86,7 @@ void AsciiWriter::init(const Table& table) {
   auto& out = m_stream_holder->ref();
 
   // Write the column descriptions
-  auto& info = *table.getColumnInfo();
+  const auto& info = *table.getColumnInfo();
   if (m_show_column_info) {
     for (size_t i = 0; i < info.size(); ++i) {
       auto& desc = info.getDescription(i);
@@ -104,7 +104,7 @@ void AsciiWriter::init(const Table& table) {
   }
 
   // Write the column names
-  auto column_lengths = calculateColumnLengths(table);
+  const auto column_lengths = calculateColumnLengths(table);
   out << m_comment.c_str();
   for (size_t i = 0; i < info.size(); ++i) {
     out << std::setw(column_lengths[i]) << quoted(info.getDescription(i).name);

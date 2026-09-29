@@ -148,7 +148,7 @@ public:
    * @throws Elements::Exception
    *    If the instance is not yet initialized
    */
-  const boost::filesystem::path getMappingFile();
+  boost::filesystem::path getMappingFile();
 
 private:
   boost::filesystem::path m_base_dir;

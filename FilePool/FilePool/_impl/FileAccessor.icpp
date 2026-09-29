@@ -46,7 +46,7 @@ FileWriteAccessor<TFD>::FileWriteAccessor(TFD&& fd, ReleaseDescriptorCallback re
     : FileAccessor<TFD>(std::move(fd), release_callback), m_unique_lock(std::move(lock)) {}
 
 template <typename TFD>
-FileWriteAccessor<TFD>::~FileWriteAccessor<TFD>() {
+FileWriteAccessor<TFD>::~FileWriteAccessor() {
   FileAccessor<TFD>::m_release_callback(std::move(FileAccessor<TFD>::m_fd));
 }
 

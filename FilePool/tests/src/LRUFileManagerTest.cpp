@@ -47,7 +47,7 @@ struct LRUFixture {
 
   bool close(FileManager::FileId id) {
     order_closed.push_back(id);
-    auto iter = descriptors.find(id);
+    const auto iter = descriptors.find(id);
     manager.close(iter->first, iter->second);
     descriptors.erase(iter);
     return true;

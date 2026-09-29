@@ -38,10 +38,10 @@ BOOST_AUTO_TEST_SUITE(ColumnDescription_test)
 BOOST_AUTO_TEST_CASE(NominalCase) {
 
   // Given
-  std::string     name        = "Name";
-  std::type_index type        = typeid(double);
-  std::string     unit        = "u";
-  std::string     description = "Desc";
+  const std::string     name        = "Name";
+  const std::type_index type        = typeid(double);
+  const std::string     unit        = "u";
+  const std::string     description = "Desc";
 
   // When
   ColumnDescription result{name, type, unit, description};

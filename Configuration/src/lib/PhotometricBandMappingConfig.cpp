@@ -51,7 +51,7 @@ auto PhotometricBandMappingConfig::getProgramOptions() -> std::map<std::string, 
       {"Input catalog options",
        {{FILTER_MAPPING_FILE.c_str(), po::value<std::string>()->default_value("filter_mapping.txt"),
          "The file containing the photometry mapping of the catalog columns"},
-        {EXCLUDE_FILTER.c_str(), po::value<std::vector<std::string>>()->default_value(std::vector<std::string>{}, ""),
+        {EXCLUDE_FILTER.c_str(), po::value<std::vector<std::string>>()->multitoken(),
          "A list of filters to ignore"}}}};
 }
 
@@ -71,7 +71,7 @@ static fs::path getMappingFileFromOptions(const Configuration::UserValues& args,
 
 static std::tuple<PhotometricBandMappingConfig::MappingMap, PhotometricBandMappingConfig::UpperLimitThresholdMap,
                   PhotometricBandMappingConfig::ConvertFromMagMap>
-parseFile(fs::path filename) {
+parseFile(const fs::path& filename) {
   PhotometricBandMappingConfig::MappingMap             filter_name_mapping{};
   PhotometricBandMappingConfig::UpperLimitThresholdMap threshold_mapping{};
   PhotometricBandMappingConfig::ConvertFromMagMap      convert_from_mag_mapping{};
@@ -125,8 +125,8 @@ parseFile(fs::path filename) {
     boost::split(cells, line, boost::is_any_of(" "));
 
     try {
-      if (int(cells.size()) <= filtr_column_index || int(cells.size()) <= flux_column_index ||
-          int(cells.size()) <= error_column_index) {
+      if (static_cast<int>(cells.size()) <= filtr_column_index || int(cells.size()) <= flux_column_index ||
+          static_cast<int>(cells.size()) <= error_column_index) {
         throw Elements::Exception() << "File with missing values for the mandatory fields";
       }
       std::string filter_value = cells[filtr_column_index];
@@ -147,7 +147,7 @@ parseFile(fs::path filename) {
       }
 
       if (convertion_column_index > 0 && int(cells.size()) > convertion_column_index &&
-          cells[convertion_column_index] != "") {
+          !cells[convertion_column_index].empty()) {
         bool f = std::stoi(cells[convertion_column_index]);
         convert_from_mag_mapping.emplace_back(filter_value, f);
       } else {
@@ -172,7 +172,11 @@ void PhotometricBandMappingConfig::initialize(const UserValues& args) {
   auto all_convert_mapping     = std::get<2>(parsed);
 
   // Remove the filters which are marked to exclude
-  auto                  exclude_vector = args.at(EXCLUDE_FILTER).as<std::vector<std::string>>();
+  std::vector<std::string> exclude_vector;
+  auto                     exclude_it = args.find(EXCLUDE_FILTER);
+  if (exclude_it != args.end()) {
+    exclude_vector = exclude_it->second.as<std::vector<std::string>>();
+  }
   std::set<std::string> exclude_filters{exclude_vector.begin(), exclude_vector.end()};
 
   for (auto& pair : all_threshold_mapping) {
@@ -236,7 +240,7 @@ const PhotometricBandMappingConfig::ConvertFromMagMap& PhotometricBandMappingCon
   return m_convert_from_mag_map;
 }
 
-const fs::path PhotometricBandMappingConfig::getMappingFile() {
+fs::path PhotometricBandMappingConfig::getMappingFile() {
   if (getCurrentState() < State::INITIALIZED) {
     throw Elements::Exception() << "getMappingFile() call to uninitialized "
                                 << "PhotometricBandMappingConfig";

@@ -374,13 +374,11 @@ std::vector<std::string> splitLine(std::string line, const std::string& comment)
   boost::trim(line);
   if (!line.empty()) {
     std::stringstream line_stream(line);
-    size_t            count = 0;
     std::string       token;
     line_stream >> boost::io::quoted(token);
     while (line_stream) {
       cells.emplace_back(token);
       line_stream >> boost::io::quoted(token);
-      ++count;
     }
   }
   return cells;

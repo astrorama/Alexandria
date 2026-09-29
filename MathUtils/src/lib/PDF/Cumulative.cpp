@@ -17,7 +17,7 @@
  */
 
 /**
- * @file src/lib/Cumulative.cpp
+ * @file src/lib/PDF/Cumulative.cpp
  * @date 01/11/18
  * @author fdubath
  */
@@ -28,10 +28,10 @@
 #include "XYDataset/XYDataset.h"
 #include <cstdlib>  // for size_t
 
-namespace Euclid {
-namespace MathUtils {
 
-Cumulative::Cumulative(std::vector<double>& x_sampling, std::vector<double>& y_sampling)
+namespace Euclid::MathUtils {
+
+Cumulative::Cumulative(const std::vector<double>& x_sampling, const std::vector<double>& y_sampling)
     : m_x_sampling(x_sampling), m_y_sampling(y_sampling) {
   if (x_sampling.size() != y_sampling.size()) {
     throw Elements::Exception("Cumulative: X and Y sampling do not have the same length.");
@@ -59,7 +59,7 @@ Cumulative Cumulative::fromPdf(const XYDataset::XYDataset& sampling) {
   return Cumulative::fromPdf(xs, ys);
 }
 
-Cumulative Cumulative::fromPdf(std::vector<double>& x_sampling, std::vector<double>& pdf_sampling) {
+Cumulative Cumulative::fromPdf(const std::vector<double>& x_sampling, const std::vector<double>& pdf_sampling) {
   double              total = 0.;
   std::vector<double> cumul{};
   auto                iter_pdf = pdf_sampling.cbegin();
@@ -74,7 +74,7 @@ Cumulative Cumulative::fromPdf(std::vector<double>& x_sampling, std::vector<doub
 }
 
 void Cumulative::normalize() {
-  double              total = m_y_sampling.back();
+  const double              total = m_y_sampling.back();
   std::vector<double> cumul{};
   auto                iter = m_y_sampling.begin();
   while (iter != m_y_sampling.end()) {
@@ -85,13 +85,13 @@ void Cumulative::normalize() {
   m_y_sampling = std::move(cumul);
 }
 
-double Cumulative::findValue(double ratio, TrayPosition position) const {
+double Cumulative::findValue(const double ratio, const TrayPosition position) const {
 
   if (ratio > 1. || ratio < 0.) {
     throw Elements::Exception("Cumulative::findValue : ratio parameter must be in range [0,1]");
   }
 
-  double value = m_y_sampling.back() * ratio;
+  const double value = m_y_sampling.back() * ratio;
 
   auto iter_x = m_x_sampling.cbegin();
   auto iter_y = m_y_sampling.cbegin();
@@ -100,14 +100,14 @@ double Cumulative::findValue(double ratio, TrayPosition position) const {
     ++iter_y;
   }
 
-  double begin_value = *iter_x;
-  double tray        = *iter_y;
+  const double begin_value = *iter_x;
+  const double tray        = *iter_y;
   while (iter_y != m_y_sampling.cend() && (*iter_y) == tray) {
     ++iter_x;
     ++iter_y;
   }
 
-  double end_value = *(--iter_x);
+  const double end_value = *(--iter_x);
 
   double result = 0;
   switch (position) {
@@ -209,5 +209,5 @@ double Cumulative::eval(double x_value) const {
   return (*function)(x_value);
 }
 
-}  // namespace MathUtils
-}  // namespace Euclid
+} // namespace Euclid::MathUtils
+

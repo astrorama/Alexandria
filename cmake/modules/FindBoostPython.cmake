@@ -11,11 +11,21 @@
 #   BoostPython_LIBRARIES
 
 if (NOT BoostPython_FOUND)
-    find_package(Python ${PYTHON_EXPLICIT_VERSION} COMPONENTS Interpreter REQUIRED)
+
+    if(POLICY CMP0167)
+        # this policy is related to the Boost find_package
+        # please run "cmake --help-policy CMP0167" for more details
+        if(NOT CMAKE_VERSION VERSION_LESS 3.30) # i.e CMAKE_VERSION >= 3.30
+            cmake_policy(SET CMP0167 OLD)
+        endif()
+    endif()
+
+#    find_package(PythonInterp ${PYTHON_EXPLICIT_VERSION} REQUIRED)
+    find_package(Python ${PYTHON_EXPLICIT_VERSION} COMPONENTS Interpreter Development)
 
     # Explicit versions
     set (_BOOST_PYTHON_LIST "${Python_VERSION_MAJOR}${Python_VERSION_MINOR}" "${Python_VERSION_MAJOR}")
-#    set (_BOOST_PYTHON_LIST "312" "3")
+
 
     # Only for python2, without suffix
     if (BoostPython_FIND_VERSION VERSION_LESS 3)
@@ -24,8 +34,10 @@ if (NOT BoostPython_FOUND)
 
     # Pick the most restrictive
     foreach (_BOOST_PYTHON IN LISTS _BOOST_PYTHON_LIST)
-        find_package(Boost 1.63 REQUIRED COMPONENTS "python${_BOOST_PYTHON}" "numpy${_BOOST_PYTHON}")
+        message(STATUS "Trying to find BoostPython for python${_BOOST_PYTHON}")
+        find_package(Boost QUIET COMPONENTS "python${_BOOST_PYTHON}" "numpy${_BOOST_PYTHON}")
         if (Boost_FOUND)
+            message(STATUS "Found BoostPython for python${_BOOST_PYTHON}")
             set (BoostPython_INCLUDE_DIRS ${Boost_INCLUDE_DIRS})
             set (BoostPython_LIBRARIES ${Boost_LIBRARIES})
             set (BoostPython_FOUND TRUE)
@@ -34,6 +46,6 @@ if (NOT BoostPython_FOUND)
     endforeach ()
 
     include(FindPackageHandleStandardArgs)
-    find_package_handle_standard_args(BoostPython DEFAULT_MSG BoostPython_INCLUDE_DIRS)
+    find_package_handle_standard_args(BoostPython DEFAULT_MSG BoostPython_INCLUDE_DIRS BoostPython_LIBRARIES)
     mark_as_advanced(BoostPython_FOUND BoostPython_INCLUDE_DIRS BoostPython_LIBRARIES)
 endif ()

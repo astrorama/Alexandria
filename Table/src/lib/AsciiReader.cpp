@@ -44,7 +44,7 @@ namespace Table {
 
 static std::string _peekLine(std::istream& in) {
   std::string line;
-  auto        pos = in.tellg();
+  const auto        pos = in.tellg();
   getline(in, line);
   in.seekg(pos);
   return line;
@@ -106,7 +106,7 @@ AsciiReader& AsciiReader::fixColumnTypes(std::vector<std::type_index> column_typ
   }
 
   std::transform(column_types.begin(), column_types.end(), std::back_inserter(m_column_types),
-                 [](std::type_index type) { return std::make_pair(type, std::size_t(0)); });
+                 [](std::type_index type) { return std::make_pair(type, static_cast<std::size_t>(0)); });
 
   if (!m_column_names.empty() && !m_column_types.empty() && m_column_names.size() != m_column_types.size()) {
     throw Elements::Exception() << "Different number of column names and types";
@@ -155,7 +155,7 @@ void AsciiReader::readColumnInfo() {
   std::vector<std::pair<std::type_index, std::size_t>> types;
   std::vector<std::string>                             units;
   std::vector<std::string>                             descriptions;
-  auto                                                 first_line = firstDataLine(in, m_comment);
+  const auto                                                 first_line = firstDataLine(in, m_comment);
 
   for (size_t i = 0; i < columns_number; ++i) {
     if (m_column_names.empty()) {
