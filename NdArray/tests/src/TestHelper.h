@@ -29,7 +29,6 @@ namespace bp = boost::process;
 #include <boost/process/v1.hpp>
 namespace bp = boost::process::v1;
 #endif
-#include <boost/process/v1.hpp>
 #include <boost/test/unit_test.hpp>
 #include <sstream>
 
