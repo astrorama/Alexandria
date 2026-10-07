@@ -42,7 +42,7 @@ extern const std::vector<std::pair<std::string, std::type_index>> KeywordTypeMap
 
 std::string typeToKeyword(std::type_index type) {
   const auto i = std::find_if(KeywordTypeMap.begin(), KeywordTypeMap.end(),
-                        [type](const std::pair<std::string, std::type_index>& p) { return p.second == type; });
+                              [type](const std::pair<std::string, std::type_index>& p) { return p.second == type; });
   if (i != KeywordTypeMap.end()) {
     return i->first;
   }

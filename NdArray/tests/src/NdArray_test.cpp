@@ -89,13 +89,11 @@ BOOST_AUTO_TEST_CASE(BadInitFromVector_test) {
     const std::vector<int> v{10, 20, 30, 40};
     NdArray<int>           m(std::vector<size_t>{2, 3}, v);
     BOOST_ERROR("The construction should have failed");
-  } catch (...) {
-  }
+  } catch (...) {}
   try {
     NdArray<int> m(std::vector<size_t>{2, 3}, {10, 50, 0, 15});
     BOOST_ERROR("The construction should have failed");
-  } catch (...) {
-  }
+  } catch (...) {}
 }
 
 //-----------------------------------------------------------------------------
@@ -105,8 +103,7 @@ BOOST_AUTO_TEST_CASE(BadInitFromIterators_test) {
   try {
     NdArray<int> m(std::vector<size_t>{2, 3}, v.begin(), v.end());
     BOOST_ERROR("The construction should have failed");
-  } catch (...) {
-  }
+  } catch (...) {}
 }
 
 //-----------------------------------------------------------------------------
@@ -146,7 +143,7 @@ BOOST_AUTO_TEST_CASE(VectorMove_test) {
 
 BOOST_AUTO_TEST_CASE(Ostream_test) {
   std::vector<int>   original{1, 1, 2, 3, 5, 8};
-  const NdArray<int>     m(std::vector<size_t>{2, 3}, std::move(original));
+  const NdArray<int> m(std::vector<size_t>{2, 3}, std::move(original));
 
   std::stringstream stream;
   stream << m;

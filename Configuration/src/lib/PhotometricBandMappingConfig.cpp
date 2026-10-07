@@ -51,8 +51,7 @@ auto PhotometricBandMappingConfig::getProgramOptions() -> std::map<std::string, 
       {"Input catalog options",
        {{FILTER_MAPPING_FILE.c_str(), po::value<std::string>()->default_value("filter_mapping.txt"),
          "The file containing the photometry mapping of the catalog columns"},
-        {EXCLUDE_FILTER.c_str(), po::value<std::vector<std::string>>()->multitoken(),
-         "A list of filters to ignore"}}}};
+        {EXCLUDE_FILTER.c_str(), po::value<std::vector<std::string>>()->multitoken(), "A list of filters to ignore"}}}};
 }
 
 static fs::path getMappingFileFromOptions(const Configuration::UserValues& args, const fs::path& base_dir) {

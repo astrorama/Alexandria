@@ -97,15 +97,15 @@ BOOST_FIXTURE_TEST_CASE(hubble_distance, CosmologicalDistances_Fixture) {
 
 BOOST_FIXTURE_TEST_CASE(hubble_parameter, CosmologicalDistances_Fixture) {
   std::vector<double>   result_1{1.,
-                               1.0015003749375231,
-                               1.0150374377332099,
-                               1.1536897329871669,
-                               1.8371173070873836,
-                               2.8284271247461903,
-                               3.9528470752104741,
-                               5.196152422706632,
-                               11.180339887498949,
-                               18.520259177452136};
+                                 1.0015003749375231,
+                                 1.0150374377332099,
+                                 1.1536897329871669,
+                                 1.8371173070873836,
+                                 2.8284271247461903,
+                                 3.9528470752104741,
+                                 5.196152422706632,
+                                 11.180339887498949,
+                                 18.520259177452136};
   CosmologicalDistances distances{};
 
   // check the limit cases

@@ -51,11 +51,11 @@ struct RandomFixture {
 
 // 1D distribution
 struct N1DistributionFixture : public RandomFixture {
-  NdArray<double>     pdf{{22},
-                          {2.85464796e-04, 1.78549711e-03, 8.00204861e-03, 2.56968795e-02, 5.91302213e-02, 9.75175304e-02,
-                           1.15450181e-01, 9.92703248e-02, 6.71295789e-02, 5.13934433e-02, 6.71295789e-02, 9.92703248e-02,
-                           1.15450181e-01, 9.75175304e-02, 5.91302213e-02, 2.56968795e-02, 8.00204861e-03, 1.78549711e-03,
-                           2.85464796e-04, 3.27025166e-05, 2.68438603e-06, 1.57886115e-07}};
+  NdArray<double> pdf{{22},
+                      {2.85464796e-04, 1.78549711e-03, 8.00204861e-03, 2.56968795e-02, 5.91302213e-02, 9.75175304e-02,
+                       1.15450181e-01, 9.92703248e-02, 6.71295789e-02, 5.13934433e-02, 6.71295789e-02, 9.92703248e-02,
+                       1.15450181e-01, 9.75175304e-02, 5.91302213e-02, 2.56968795e-02, 8.00204861e-03, 1.78549711e-03,
+                       2.85464796e-04, 3.27025166e-05, 2.68438603e-06, 1.57886115e-07}};
   std::vector<double> knots{-1., 0.,  1.,  2.,  3.,  4.,  5.,  6.,  7.,  8.,  9.,
                             10., 11., 12., 13., 14., 15., 16., 17., 18., 19., 20.};
 };
@@ -494,8 +494,7 @@ BOOST_FIXTURE_TEST_CASE(RepeatedNonContiguousContinuous, RandomFixture) {
     NdSampler<MyEnum, double> dist2(std::tuple<std::vector<MyEnum>, std::vector<double>>(knots0, knots1), pdf);
     dist2.draw(sample_count, rng);
     BOOST_FAIL("Should have thrown");
-  } catch (const Elements::Exception&) {
-  }
+  } catch (const Elements::Exception&) {}
 
   // Swap axes
   try {
@@ -503,8 +502,7 @@ BOOST_FIXTURE_TEST_CASE(RepeatedNonContiguousContinuous, RandomFixture) {
                                     pdf.reshape(5, 3));
     dist2.draw(sample_count, rng);
     BOOST_FAIL("Should have thrown");
-  } catch (const Elements::Exception&) {
-  }
+  } catch (const Elements::Exception&) {}
 }
 
 //-----------------------------------------------------------------------------

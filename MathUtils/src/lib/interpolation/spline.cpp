@@ -154,8 +154,8 @@ std::unique_ptr<Function> splineInterpolation(const std::vector<double>& x, cons
     double g = 2. * (x[i + 1] - x[i - 1]) - h[i - 1] * mu[i - 1];
     mu[i]    = h[i] / g;
     z[i]     = (3. * (y[i + 1] * h[i - 1] - y[i] * (x[i + 1] - x[i - 1]) + y[i - 1] * h[i]) / (h[i - 1] * h[i]) -
-            h[i - 1] * z[i - 1]) /
-           g;
+                h[i - 1] * z[i - 1]) /
+               g;
   }
 
   // cubic spline coefficients

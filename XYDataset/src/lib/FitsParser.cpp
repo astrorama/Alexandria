@@ -100,7 +100,7 @@ std::unique_ptr<XYDataset> FitsParser::getDataset(const std::string& file) {
     } catch (const CCfits::FitsException&) {
       throw Elements::Exception() << "FitsException catched! File: " << file;
     }  // Eof try-catch
-  }    // Eof if
+  }  // Eof if
 
   return dataset_ptr;
 }

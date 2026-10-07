@@ -194,7 +194,7 @@ struct VectorValueProxy {
 
 private:
   VectorValueProxy(typename std::vector<T>::iterator begin_, typename std::vector<T>::iterator end_)
-      : m_begin(begin_), m_end(end_){};
+      : m_begin(begin_), m_end(end_) {};
 
   typename std::vector<T>::iterator m_begin, m_end;
 

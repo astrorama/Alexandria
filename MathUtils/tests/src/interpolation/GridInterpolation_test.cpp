@@ -157,36 +157,31 @@ BOOST_AUTO_TEST_CASE(BadConstructor) {
   try {
     InterpN<double, EnumType> x(std::tuple<std::vector<double>, std::vector<EnumType>>(knots0, knots1), values, true);
     BOOST_FAIL("Constructor should have thrown");
-  } catch (const InterpolationException&) {
-  }
+  } catch (const InterpolationException&) {}
 
   // Knots not sorted
   try {
     InterpN<double, double> x(std::tuple<std::vector<double>, std::vector<double>>({2, 0}, {1, 2}), values, true);
     BOOST_FAIL("Constructor should have thrown");
-  } catch (const InterpolationException&) {
-  }
+  } catch (const InterpolationException&) {}
 
   // Grid does not have proper number of axes
   try {
     std::tuple<std::vector<double>, std::vector<double>, std::vector<double>> knots({1, 2}, {3, 4}, {1});
     InterpN<double, double, double>                                           x(knots, values, true);
     BOOST_FAIL("Constructor should have thrown");
-  } catch (const InterpolationException&) {
-  }
+  } catch (const InterpolationException&) {}
 
   try {
     InterpN<double> x(std::tuple<std::vector<double>>({1, 2, 3, 4}), values, true);
     BOOST_FAIL("Constructor should have thrown");
-  } catch (const InterpolationException&) {
-  }
+  } catch (const InterpolationException&) {}
 
   // Good dimensions, bad size
   try {
     InterpN<double, double> x(std::tuple<std::vector<double>, std::vector<double>>({1, 2, 3}, {5, 6}), values, true);
     BOOST_FAIL("Constructor should have thrown");
-  } catch (const InterpolationException&) {
-  }
+  } catch (const InterpolationException&) {}
 }
 
 //-----------------------------------------------------------------------------

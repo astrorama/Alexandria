@@ -90,7 +90,7 @@ public:
 
     using filters_iter_t = typename std::vector<std::string>::const_iterator;
     using values_iter_t  = typename std::conditional<Const, std::vector<FluxErrorPair>::const_iterator,
-                                                    std::vector<FluxErrorPair>::iterator>::type;
+                                                     std::vector<FluxErrorPair>::iterator>::type;
 
     /**
      * Constructor from non-const iterator

@@ -149,7 +149,7 @@ bool AsciiParser::isDatasetFile(const std::string& file) {
         is_a_dataset_file = false;
       }
     }  // Eof sfile.good()
-  }    // Eof sfile
+  }  // Eof sfile
   return is_a_dataset_file;
 }
 

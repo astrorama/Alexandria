@@ -68,7 +68,7 @@ const ColumnDescription& ColumnInfo::getDescription(const std::size_t index) con
 
 const ColumnDescription& ColumnInfo::getDescription(const std::string& name) const {
   const auto iter = std::find_if(m_info_list.begin(), m_info_list.end(),
-                           [&name](const info_type& info) { return info.name == name; });
+                                 [&name](const info_type& info) { return info.name == name; });
   if (iter == m_info_list.end()) {
     throw Elements::Exception() << "Column " << name << " does not exist";
   }
@@ -78,7 +78,8 @@ const ColumnDescription& ColumnInfo::getDescription(const std::string& name) con
 std::unique_ptr<size_t> ColumnInfo::find(const std::string& name) const {
   const auto begin = m_info_list.begin();
   const auto end   = m_info_list.end();
-  if (const auto iter  = std::find_if(begin, end, [&name](const info_type& info) { return info.name == name; });iter != end) {
+  if (const auto iter = std::find_if(begin, end, [&name](const info_type& info) { return info.name == name; });
+      iter != end) {
     size_t index{static_cast<size_t>(std::distance(begin, iter))};
     return std::make_unique<size_t>(size_t{index});
   }

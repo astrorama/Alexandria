@@ -44,7 +44,7 @@ namespace Table {
 
 static std::string _peekLine(std::istream& in) {
   std::string line;
-  const auto        pos = in.tellg();
+  const auto  pos = in.tellg();
   getline(in, line);
   in.seekg(pos);
   return line;
@@ -155,7 +155,7 @@ void AsciiReader::readColumnInfo() {
   std::vector<std::pair<std::type_index, std::size_t>> types;
   std::vector<std::string>                             units;
   std::vector<std::string>                             descriptions;
-  const auto                                                 first_line = firstDataLine(in, m_comment);
+  const auto                                           first_line = firstDataLine(in, m_comment);
 
   for (size_t i = 0; i < columns_number; ++i) {
     if (m_column_names.empty()) {

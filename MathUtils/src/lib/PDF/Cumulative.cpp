@@ -28,7 +28,6 @@
 #include "XYDataset/XYDataset.h"
 #include <cstdlib>  // for size_t
 
-
 namespace Euclid::MathUtils {
 
 Cumulative::Cumulative(const std::vector<double>& x_sampling, const std::vector<double>& y_sampling)
@@ -74,7 +73,7 @@ Cumulative Cumulative::fromPdf(const std::vector<double>& x_sampling, const std:
 }
 
 void Cumulative::normalize() {
-  const double              total = m_y_sampling.back();
+  const double        total = m_y_sampling.back();
   std::vector<double> cumul{};
   auto                iter = m_y_sampling.begin();
   while (iter != m_y_sampling.end()) {
@@ -209,5 +208,4 @@ double Cumulative::eval(double x_value) const {
   return (*function)(x_value);
 }
 
-} // namespace Euclid::MathUtils
-
+}  // namespace Euclid::MathUtils

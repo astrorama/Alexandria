@@ -40,28 +40,28 @@ struct AsciiWriter_Fixture {
                                                ColumnInfo::info_type("NdArray", typeid(NdArray<double>))};
   std::shared_ptr<ColumnInfo>        column_info{new ColumnInfo{info_list}};
   std::vector<Row::cell_type>        values0{true,
-                                      std::string{"Two 1"},
-                                      1,
-                                      4.158963613258,
-                                      0.f,
-                                      std::vector<double>{1.1, 1.2},
-                                      NdArray<double>{{2, 2}, {1, 2, 3, 4}}};
+                                             std::string{"Two 1"},
+                                             1,
+                                             4.158963613258,
+                                             0.f,
+                                             std::vector<double>{1.1, 1.2},
+                                             NdArray<double>{{2, 2}, {1, 2, 3, 4}}};
   Row                                row0{values0, column_info};
   std::vector<Row::cell_type>        values1{false,
-                                      std::string{"Two 2"},
-                                      1234567890,
-                                      42e-16,
-                                      0.f,
-                                      std::vector<double>{2.1, 2.2},
-                                      NdArray<double>{{2, 2}, {9, 8, 7, 6}}};
+                                             std::string{"Two 2"},
+                                             1234567890,
+                                             42e-16,
+                                             0.f,
+                                             std::vector<double>{2.1, 2.2},
+                                             NdArray<double>{{2, 2}, {9, 8, 7, 6}}};
   Row                                row1{values1, column_info};
   std::vector<Row::cell_type>        values2{true,
-                                      std::string{"Two 3"},
-                                      234,
-                                      4.3,
-                                      0.f,
-                                      std::vector<double>{3.1, 3.2, 3.3, 3.4},
-                                      NdArray<double>{{2, 2}, {1, 3, 5, 7}}};
+                                             std::string{"Two 3"},
+                                             234,
+                                             4.3,
+                                             0.f,
+                                             std::vector<double>{3.1, 3.2, 3.3, 3.4},
+                                             NdArray<double>{{2, 2}, {1, 3, 5, 7}}};
   Row                                row2{values2, column_info};
   std::vector<Row>                   row_list{row0, row1, row2};
   Table                              table{row_list};
