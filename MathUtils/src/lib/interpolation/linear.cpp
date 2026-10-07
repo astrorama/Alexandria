@@ -33,7 +33,7 @@ namespace MathUtils {
 class LinearInterpolator final : public PiecewiseBase {
 public:
   LinearInterpolator(std::vector<double> knots, std::vector<double> coef0, std::vector<double> coef1)
-      : PiecewiseBase(std::move(knots)), m_coef0(std::move(coef0)), m_coef1(std::move(coef1)){};
+      : PiecewiseBase(std::move(knots)), m_coef0(std::move(coef0)), m_coef1(std::move(coef1)) {};
 
   virtual ~LinearInterpolator() = default;
 

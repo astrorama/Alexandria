@@ -276,10 +276,22 @@ BOOST_FIXTURE_TEST_CASE(Trapz3d_test, OpsFixture) {
 BOOST_FIXTURE_TEST_CASE(Sort_test, OpsFixture) {
   NdArray<int> named({4}, {"a", "b", "c", "d"},
                      std::vector<int>{
-                         0, 2, 2, 3,   //
-                         1, 1, 3, 6,   //
-                         2, 1, 2, 9,   //
-                         3, 2, 1, 10,  //
+                         0,
+                         2,
+                         2,
+                         3,  //
+                         1,
+                         1,
+                         3,
+                         6,  //
+                         2,
+                         1,
+                         2,
+                         9,  //
+                         3,
+                         2,
+                         1,
+                         10,  //
                      });
   sort(named, {"b", "c"});
   std::vector<int> expected{

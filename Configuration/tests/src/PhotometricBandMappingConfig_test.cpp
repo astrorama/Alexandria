@@ -53,10 +53,10 @@ struct PhotometricBandMappingConfig_fixture : public ConfigManager_fixture {
   std::string       filter_mapping_filename{"mapping.txt"};
   std::string       filter_extended_mapping_filename{"extMapping.txt"};
 
-  std::string       named_mapping_filename{"named_mapping.txt"};
-  std::string       named_mapping_other_order_filename{"named_mapping_other_order.txt"};
-  std::string       named_mapping_other_column_filename{"named_mapping_other_column.txt"};
-  std::string       named_mapping_other_column_space_filename{"named_mapping_other_column_space.txt"};
+  std::string named_mapping_filename{"named_mapping.txt"};
+  std::string named_mapping_other_order_filename{"named_mapping_other_order.txt"};
+  std::string named_mapping_other_column_filename{"named_mapping_other_column.txt"};
+  std::string named_mapping_other_column_space_filename{"named_mapping_other_column_space.txt"};
 
   std::string faulty_filter_mapping_filename{"faulty_mapping.txt"};
   fs::path    relative_filename{fs::path{"relative"} / filter_mapping_filename};
@@ -84,23 +84,26 @@ struct PhotometricBandMappingConfig_fixture : public ConfigManager_fixture {
                               "Filter3 F3 F3_ERR 5 1\n"
                               "Filter4 F4 F4_ERR 5 0\n"};
 
-    std::string named_mapping_other_order{"# Filter, Flux Column, Error Column, Convert from MAG, Upper Limit/error ratio\n"
-                               "Filter1 F1 F1_ERR 1 3\n"
-                               "Filter2 F2 F2_ERR 0 3\n"
-                               "Filter3 F3 F3_ERR 1 5\n"
-                               "Filter4 F4 F4_ERR 0 5\n"};
+    std::string named_mapping_other_order{
+        "# Filter, Flux Column, Error Column, Convert from MAG, Upper Limit/error ratio\n"
+        "Filter1 F1 F1_ERR 1 3\n"
+        "Filter2 F2 F2_ERR 0 3\n"
+        "Filter3 F3 F3_ERR 1 5\n"
+        "Filter4 F4 F4_ERR 0 5\n"};
 
-    std::string named_mapping_other_column{"# Filter, Additional Column, Flux Column, Error Column, Convert from MAG, Upper Limit/error ratio\n"
-                                  "Filter1 A1 F1 F1_ERR 1 3\n"
-                                  "Filter2 A2 F2 F2_ERR 0 3\n"
-                                  "Filter3 A3 F3 F3_ERR 1 5\n"
-                                  "Filter4 A4 F4 F4_ERR 0 5\n"};
-                                  
-    std::string named_mapping_other_column_space{"# Filter,  Additional  Column,  Flux Column, Error Column, Convert from MAG,  Upper Limit/error  ratio\n"
-                                  " Filter1 A1 F1  F1_ERR 1  3 \n"
-                                  "Filter2 A2 F2 F2_ERR 0 3\n"
-                                  "Filter3 A3 F3  F3_ERR  1  5\n"
-                                  "Filter4 A4   F4 F4_ERR 0 5    \n"};
+    std::string named_mapping_other_column{
+        "# Filter, Additional Column, Flux Column, Error Column, Convert from MAG, Upper Limit/error ratio\n"
+        "Filter1 A1 F1 F1_ERR 1 3\n"
+        "Filter2 A2 F2 F2_ERR 0 3\n"
+        "Filter3 A3 F3 F3_ERR 1 5\n"
+        "Filter4 A4 F4 F4_ERR 0 5\n"};
+
+    std::string named_mapping_other_column_space{
+        "# Filter,  Additional  Column,  Flux Column, Error Column, Convert from MAG,  Upper Limit/error  ratio\n"
+        " Filter1 A1 F1  F1_ERR 1  3 \n"
+        "Filter2 A2 F2 F2_ERR 0 3\n"
+        "Filter3 A3 F3  F3_ERR  1  5\n"
+        "Filter4 A4   F4 F4_ERR 0 5    \n"};
 
     std::string faulty_mapping{"#Comment\n"
                                "Filter3 F3 F3_ERR a5a.1.2\n"};
@@ -127,7 +130,7 @@ struct PhotometricBandMappingConfig_fixture : public ConfigManager_fixture {
       std::ofstream out{(temp_dir.path() / named_mapping_other_column_filename).string()};
       out << named_mapping_other_column;
     }
-    
+
     {
       std::ofstream out{(temp_dir.path() / named_mapping_other_column_space_filename).string()};
       out << named_mapping_other_column_space;
@@ -471,8 +474,6 @@ BOOST_FIXTURE_TEST_CASE(named_column_other_column_test, PhotometricBandMappingCo
   BOOST_CHECK_EQUAL(result_mag[3].second, false);
 }
 
-
-
 BOOST_FIXTURE_TEST_CASE(named_column_other_column_space_test, PhotometricBandMappingConfig_fixture) {
 
   // Given
@@ -527,8 +528,6 @@ BOOST_FIXTURE_TEST_CASE(named_column_other_column_space_test, PhotometricBandMap
   BOOST_CHECK_EQUAL(result_mag[3].first, "Filter4");
   BOOST_CHECK_EQUAL(result_mag[3].second, false);
 }
-
-
 
 BOOST_FIXTURE_TEST_CASE(defaultmag_test, PhotometricBandMappingConfig_fixture) {
 

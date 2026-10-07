@@ -19,6 +19,11 @@
 #ifndef PYSTON_EXPRESSIONTREEBUILDER_H
 #define PYSTON_EXPRESSIONTREEBUILDER_H
 
+#if defined(__GNUC__) && !defined(__clang__)
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wnull-dereference"
+#endif
+
 #include <boost/python/list.hpp>
 #include <boost/python/object.hpp>
 #include <boost/python/object/add_to_namespace.hpp>
@@ -114,5 +119,9 @@ private:
 #define PYSTON_EXPRESSIONTREEBUILDER_IMPL
 #include "Pyston/_impl/ExpressionTreeBuilder.icpp"
 #undef PYSTON_EXPRESSIONTREEBUILDER_IMPL
+
+#if defined(__GNUC__) && !defined(__clang__)
+#pragma GCC diagnostic pop
+#endif
 
 #endif  // PYSTON_EXPRESSIONTREEBUILDER_H

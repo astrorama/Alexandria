@@ -12,11 +12,11 @@ Note: the issue number refer to SDC-CH internal tracking.
 ## [2.31.0] 2023-10-06
 ### Changed
  - Switch to Elements 6.2.3
- 
+
 ## [anaconda.2.30.3] 2023-09-01
 ### Changed
- - Remove the unary_function 
- 
+ - Remove the unary_function
+
 ## [anaconda.2.30.2] 2023-08-30
 ### Changed
  - Switch to Elements 6.2.2
@@ -26,5 +26,3 @@ Note: the issue number refer to SDC-CH internal tracking.
 ## [2.30.1] 2023-06-28
 ### Fixed
  - Fix a bug in the computation of the PDF mode area computation
-
-

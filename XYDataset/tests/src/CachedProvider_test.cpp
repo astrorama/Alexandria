@@ -25,6 +25,7 @@
 #include <ElementsKernel/Real.h>
 #include <ElementsKernel/Unused.h>
 #include <boost/test/unit_test.hpp>
+#include <memory>
 
 #include "XYDataset/CachedProvider.h"
 
@@ -49,7 +50,7 @@ boost::test_tools::predicate_result checkAllClose(const XYDataset& a, const XYDa
   return res;
 }
 
-struct MockProvider : public XYDatasetProvider {
+struct MockProvider final : public XYDatasetProvider {
   int m_list_calls = 0;
   int m_data_calls = 0;
 
@@ -71,7 +72,7 @@ struct MockProvider : public XYDatasetProvider {
 
   std::vector<QualifiedName> listContents(const std::string& group) override {
     ++m_list_calls;
-    auto i = m_listing.find(group);
+    const auto i = m_listing.find(group);
     if (i == m_listing.end()) {
       return {};
     }
@@ -80,11 +81,11 @@ struct MockProvider : public XYDatasetProvider {
 
   std::unique_ptr<XYDataset> getDataset(const QualifiedName& qualified_name) override {
     ++m_data_calls;
-    auto i = m_dataset.find(qualified_name);
+    const auto i = m_dataset.find(qualified_name);
     if (i == m_dataset.end()) {
       return nullptr;
     }
-    return std::unique_ptr<XYDataset>{new XYDataset{i->second}};
+    return std::make_unique<XYDataset>(i->second);
   }
 
   std::string getParameter(ELEMENTS_UNUSED const QualifiedName& qualified_name, const std::string& key_word) override {

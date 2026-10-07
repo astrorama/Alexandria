@@ -32,6 +32,7 @@
 #include <boost/units/detail/utility.hpp>
 using boost::units::detail::demangle;
 #else
+#include <boost/core/demangle.hpp>
 using boost::core::demangle;
 #endif
 
@@ -63,10 +64,10 @@ struct StreamCellVisitor : public boost::static_visitor<void> {
   std::ostream& m_stream;
 };
 
-std::ostream& operator<<(std::ostream& s, const cell_stream_adaptor& cell) {
-  StreamCellVisitor visitor{s};
+std::ostream& operator<<(std::ostream& out, const cell_stream_adaptor& cell) {
+  StreamCellVisitor visitor{out};
   boost::apply_visitor(visitor, cell.m_cell);
-  return s;
+  return out;
 }
 
 Row::Row(std::vector<cell_type> values, std::shared_ptr<ColumnInfo> column_info)

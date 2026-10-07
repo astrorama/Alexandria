@@ -77,7 +77,7 @@ public:
    * @param y_sampling vertical sampling.
    * @throw Exception if the 2 axis have not the same length
    */
-  Cumulative(std::vector<double>& x_sampling, std::vector<double>& y_sampling);
+  Cumulative(const std::vector<double>& x_sampling, const std::vector<double>& y_sampling);
 
   /**
    * @brief Constructor from the sampling of a cumulative
@@ -95,7 +95,7 @@ public:
    * @param y_sampling pdf vertical sampling.
    * @throw Exception if the 2 axis have not the same length
    */
-  static Cumulative fromPdf(std::vector<double>& x_sampling, std::vector<double>& pdf_sampling);
+  static Cumulative fromPdf(const std::vector<double>& x_sampling, const std::vector<double>& pdf_sampling);
 
   /**
    * @brief Factory from the sampling of a PDF. The Cumulative vertical samples

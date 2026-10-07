@@ -44,7 +44,7 @@ std::unique_ptr<XYDataset> CachedProvider::getDataset(const Euclid::XYDataset::Q
     i            = m_dataset.insert(std::make_pair(qualified_name, std::move(dataset))).first;
   }
   if (i->second)
-    return std::unique_ptr<XYDataset>(new XYDataset(*i->second));
+    return std::make_unique<XYDataset>(*i->second);
   else
     return nullptr;
 }
