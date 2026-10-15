@@ -79,7 +79,7 @@ struct AdaptativeIntegration_Fixture {
   /**
    * function f(x)->a
    */
-  class ConstFunction : public Euclid::MathUtils::Function {
+  class ConstFunction final : public Euclid::MathUtils::Function {
   public:
     explicit ConstFunction(double a) : m_a{a} {};
 
@@ -107,19 +107,19 @@ BOOST_AUTO_TEST_SUITE(AdaptativeIntegration_test)
 
 BOOST_FIXTURE_TEST_CASE(anchor_test, AdaptativeIntegration_Fixture) {
 
-  ConstFunction                                             const_function{2.0};
+  const ConstFunction                                       const_function{2.0};
   Euclid::MathUtils::AdaptativeIntegration<QuadratureMock1> integrator{0.1, 3};
 
-  double result = integrator(const_function, 0.5, 1.33);
+  const double result = integrator(const_function, 0.5, 1.33);
   BOOST_CHECK_EQUAL(result, 1.0);
 }
 
 BOOST_FIXTURE_TEST_CASE(recursion_test, AdaptativeIntegration_Fixture) {
 
-  ConstFunction                                             const_function{2.0};
+  const ConstFunction                                       const_function{2.0};
   Euclid::MathUtils::AdaptativeIntegration<QuadratureMock2> integrator{0.0002, 3};
 
-  double result = integrator(const_function, 0.5, 1.33);
+  const double result = integrator(const_function, 0.5, 1.33);
   BOOST_CHECK_EQUAL(result, 1.1123223);
 }
 

@@ -25,6 +25,7 @@
 #include "Table/ColumnInfo.h"
 #include "ElementsKernel/Exception.h"
 #include <algorithm>
+#include <memory>
 #include <set>
 
 namespace Euclid {
@@ -58,7 +59,7 @@ std::size_t ColumnInfo::size() const {
   return m_info_list.size();
 }
 
-const ColumnDescription& ColumnInfo::getDescription(std::size_t index) const {
+const ColumnDescription& ColumnInfo::getDescription(const std::size_t index) const {
   if (index >= size()) {
     throw Elements::Exception("Index out of bounds");
   }
@@ -66,8 +67,8 @@ const ColumnDescription& ColumnInfo::getDescription(std::size_t index) const {
 }
 
 const ColumnDescription& ColumnInfo::getDescription(const std::string& name) const {
-  auto iter = std::find_if(m_info_list.begin(), m_info_list.end(),
-                           [&name](const info_type& info) { return info.name == name; });
+  const auto iter = std::find_if(m_info_list.begin(), m_info_list.end(),
+                                 [&name](const info_type& info) { return info.name == name; });
   if (iter == m_info_list.end()) {
     throw Elements::Exception() << "Column " << name << " does not exist";
   }
@@ -75,12 +76,12 @@ const ColumnDescription& ColumnInfo::getDescription(const std::string& name) con
 }
 
 std::unique_ptr<size_t> ColumnInfo::find(const std::string& name) const {
-  auto begin = m_info_list.begin();
-  auto end   = m_info_list.end();
-  auto iter  = std::find_if(begin, end, [&name](const info_type& info) { return info.name == name; });
-  if (iter != end) {
+  const auto begin = m_info_list.begin();
+  const auto end   = m_info_list.end();
+  if (const auto iter = std::find_if(begin, end, [&name](const info_type& info) { return info.name == name; });
+      iter != end) {
     size_t index{static_cast<size_t>(std::distance(begin, iter))};
-    return std::unique_ptr<size_t>{new size_t{index}};
+    return std::make_unique<size_t>(size_t{index});
   }
   return std::unique_ptr<size_t>{};
 }

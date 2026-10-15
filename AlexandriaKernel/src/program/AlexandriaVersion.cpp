@@ -31,7 +31,7 @@
 using boost::program_options::options_description;
 using boost::program_options::variable_value;
 
-class AlexandriaVersion : public Elements::Program {
+class AlexandriaVersion final : public Elements::Program {
 
 public:
   options_description defineSpecificProgramOptions() override {

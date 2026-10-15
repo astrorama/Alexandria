@@ -91,7 +91,7 @@ public:
   }
 
   std::unique_ptr<NAryFunction> clone() const override {
-    return std::unique_ptr<NAryFunction>(new CubicInterpolator(m_knots, m_coef0, m_coef1, m_coef2, m_coef3));
+    return std::make_unique<CubicInterpolator>(m_knots, m_coef0, m_coef1, m_coef2, m_coef3);
   }
 
   double integrate(const double a, const double b) const override {
@@ -154,8 +154,8 @@ std::unique_ptr<Function> splineInterpolation(const std::vector<double>& x, cons
     double g = 2. * (x[i + 1] - x[i - 1]) - h[i - 1] * mu[i - 1];
     mu[i]    = h[i] / g;
     z[i]     = (3. * (y[i + 1] * h[i - 1] - y[i] * (x[i + 1] - x[i - 1]) + y[i - 1] * h[i]) / (h[i - 1] * h[i]) -
-            h[i - 1] * z[i - 1]) /
-           g;
+                h[i - 1] * z[i - 1]) /
+               g;
   }
 
   // cubic spline coefficients
@@ -191,8 +191,8 @@ std::unique_ptr<Function> splineInterpolation(const std::vector<double>& x, cons
     knots.back()  = std::numeric_limits<double>::max();
   }
 
-  return std::unique_ptr<Function>(
-      new CubicInterpolator(std::move(knots), std::move(coef0), std::move(coef1), std::move(coef2), std::move(coef3)));
+  return std::make_unique<CubicInterpolator>(std::move(knots), std::move(coef0), std::move(coef1), std::move(coef2),
+                                             std::move(coef3));
 }
 
 }  // namespace MathUtils

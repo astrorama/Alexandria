@@ -27,10 +27,10 @@
 #include "ElementsKernel/Logging.h"
 #include "NdArray/NdArray.h"
 #include <boost/algorithm/string.hpp>
+#include <boost/io/quoted.hpp>
 #include <boost/lexical_cast.hpp>
 #include <boost/spirit/include/qi.hpp>
 #include <boost/tokenizer.hpp>
-#include <boost/io/quoted.hpp>
 #include <set>
 #include <sstream>
 
@@ -375,13 +375,11 @@ std::vector<std::string> splitLine(std::string line, const std::string& comment)
   boost::trim(line);
   if (!line.empty()) {
     std::stringstream line_stream(line);
-    size_t            count = 0;
     std::string       token;
     line_stream >> boost::io::quoted(token);
     while (line_stream) {
       cells.emplace_back(token);
       line_stream >> boost::io::quoted(token);
-      ++count;
     }
   }
   return cells;

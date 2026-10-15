@@ -81,7 +81,7 @@ struct AsciiFitsWriter_Fixture {
   std::vector<Row::cell_type>        values0{true, 1, int64_t{123}, 0.F, 0., std::string{"first"}};
   Row                                row0{values0, column_info};
   std::vector<Row::cell_type>        values1{false,   12345,       int64_t{123456789},
-                                      2.3e-2F, 1.12345e-18, std::string{"very spaced"}};
+                                             2.3e-2F, 1.12345e-18, std::string{"very spaced"}};
   Row                                row1{values1, column_info};
   std::vector<Row>                   row_list{row0, row1};
   Table                              table{row_list};

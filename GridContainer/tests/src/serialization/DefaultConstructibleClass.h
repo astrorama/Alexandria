@@ -35,7 +35,7 @@ namespace serialization {
 
 template <typename Archive>
 void serialize(Archive& ar, DefaultConstructibleClass& c, const unsigned int) {
-  ar& c.value;
+  ar & c.value;
 }
 
 }  // namespace serialization

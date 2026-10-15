@@ -26,17 +26,17 @@
 
 using namespace Euclid::Configuration;
 
-class Config1 : public Configuration {
+class Config1 final : public Configuration {
 public:
   explicit Config1(long id) : Configuration(id) {}
 };
 
-class Config2 : public Configuration {
+class Config2 final : public Configuration {
 public:
   explicit Config2(long id) : Configuration(id) {}
 };
 
-class Config3 : public Configuration {
+class Config3 final : public Configuration {
 public:
   explicit Config3(long id) : Configuration(id) {
     declareDependency<Config1>();
