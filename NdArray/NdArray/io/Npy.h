@@ -19,8 +19,8 @@
 #ifndef ALEXANDRIA_NDARRAY_NPY_H
 #define ALEXANDRIA_NDARRAY_NPY_H
 
+#include "ElementsKernel/Path.h"
 #include "NdArray/NdArray.h"
-#include <boost/filesystem/path.hpp>
 #include <fstream>
 
 namespace Euclid {
@@ -71,7 +71,7 @@ NdArray<T> readNpy(std::istream& input);
  *  NdArray to write
  */
 template <typename T>
-void writeNpy(const boost::filesystem::path& path, const NdArray<T>& array) {
+void writeNpy(const Elements::Path::Item& path, const NdArray<T>& array) {
   std::ofstream output(path.native(), std::ios_base::out | std::ios_base::binary);
   writeNpy(output, array);
 }
@@ -90,7 +90,7 @@ void writeNpy(const boost::filesystem::path& path, const NdArray<T>& array) {
  *  The underlying numpy format is expected to match the template type T
  */
 template <typename T>
-NdArray<T> readNpy(const boost::filesystem::path& path) {
+NdArray<T> readNpy(const Elements::Path::Item& path) {
   std::ifstream input(path.native(), std::ios_base::in | std::ios_base::binary);
   return readNpy<T>(input);
 }
