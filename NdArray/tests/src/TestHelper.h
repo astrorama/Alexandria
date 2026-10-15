@@ -19,6 +19,7 @@
 #ifndef NDARRAY_TEST_H
 #define NDARRAY_TEST_H
 
+#include "ElementsKernel/Path.h"
 #include "ElementsKernel/Temporary.h"
 #include <boost/filesystem/path.hpp>
 #include <boost/test/unit_test.hpp>
@@ -35,7 +36,7 @@ namespace bp = boost::process::v1;
 /**
  * Run embedded Python code
  */
-static std::unique_ptr<std::stringstream> runPython(const char* code, const boost::filesystem::path& npy) {
+static std::unique_ptr<std::stringstream> runPython(const char* code, const Elements::Path::Item& npy) {
   Elements::TempFile code_file("npy_%%%%.py");
   std::ofstream      out(code_file.path().native());
   out << code;
