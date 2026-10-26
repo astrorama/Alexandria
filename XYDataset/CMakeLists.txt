@@ -1,6 +1,15 @@
 CMAKE_MINIMUM_REQUIRED(VERSION 3.25)
 
 
+if(POLICY CMP0167)
+  # this policy is related to the Boost find_package
+  # please run "cmake --help-policy CMP0167" for more details
+  if(NOT CMAKE_VERSION VERSION_LESS 3.30) # i.e CMAKE_VERSION >= 3.30
+    cmake_policy(SET CMP0167 OLD)
+  endif()
+endif()
+
+
 elements_subdir(XYDataset)
 elements_depends_on_subdirs(Table)
 elements_depends_on_subdirs(ElementsKernel)
