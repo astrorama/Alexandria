@@ -25,7 +25,7 @@
 #include <string>
 
 #include "ALEXANDRIA_VERSION.h"
-#include "ElementsKernel/ProgramHeaders.h"
+#include "ElementsKernel/Program.h"
 #include <boost/program_options.hpp>
 
 using boost::program_options::options_description;
