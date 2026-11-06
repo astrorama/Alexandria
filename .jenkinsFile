@@ -1,3 +1,11 @@
 #!groovy
-@Library('integration-library@release-10') _
-pipelineElements(name:"Alexandria", group:"EL", component:'eden.3.1')
+@Library('integration-library@release-11') _
+pipelineElements(
+  name:"Alexandria", 
+  group:"EL", 
+  component:'eden.4.0',
+  skipTest: false,
+  skipQuality: false,
+  skipDocumentation: false,
+  skipTestRelease: false,
+)
