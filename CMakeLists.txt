@@ -14,4 +14,4 @@ set(CXX_SUGGEST_OVERRIDE ON
     FORCE)
 
 # Declare project name and version
-elements_project(Alexandria 3.0 USE Elements 7.0.0 DESCRIPTION "SDC-CH common library for the Euclid project")
+elements_project(Alexandria 3.0.0 USE Elements 7.0.0 DESCRIPTION "SDC-CH common library for the Euclid project")
