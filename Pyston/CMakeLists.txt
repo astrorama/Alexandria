@@ -22,10 +22,6 @@ elements_depends_on_subdirs(Table)
 # Examples:
 #          find_package(CppUnit)
 #===============================================================================
-#[[
-find_package(PythonInterp ${PYTHON_EXPLICIT_VERSION} REQUIRED)
-find_package(PythonLibs ${PYTHON_EXPLICIT_VERSION} REQUIRED)
-]]
 
 find_package(Python ${PYTHON_EXPLICIT_VERSION} COMPONENTS Development NumPy QUIET REQUIRED)
 find_package(BoostPython ${PYTHON_EXPLICIT_VERSION})
