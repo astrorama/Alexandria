@@ -1,8 +1,5 @@
 CMAKE_MINIMUM_REQUIRED(VERSION 3.25)
 
-# Explicit top-level project declaration required by recent CMake versions.
-project(Alexandria LANGUAGES CXX)
-
 #---------------------------------------------------------------
 # Load macros and functions for Elements-based projects
 find_package(ElementsProject)
